@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    {"id": 0, "name": "node-0"},
+    {"id": 1, "name": "node-1"},
+    {"id": 2, "name": "node-2"},
+    {"id": 3, "name": "node-3"},
+    {"id": 4, "name": "node-4"},
+    {"id": 5, "name": "node-5"}
+  ],
+  "edges": [
+    {"id": 1, "src": 0, "dst": 1, "bandwidth_mbps": 1000, "latency_ms": 1.0, "bidirectional": true},
+    {"id": 2, "src": 1, "dst": 2, "bandwidth_mbps": 1000, "latency_ms": 1.0, "bidirectional": true},
+    {"id": 3, "src": 2, "dst": 3, "bandwidth_mbps": 1000, "latency_ms": 1.0, "bidirectional": true},
+    {"id": 4, "src": 3, "dst": 4, "bandwidth_mbps": 1000, "latency_ms": 1.0, "bidirectional": true},
+    {"id": 5, "src": 4, "dst": 5, "bandwidth_mbps": 1000, "latency_ms": 1.0, "bidirectional": true},
+    {"id": 6, "src": 5, "dst": 0, "bandwidth_mbps": 1000, "latency_ms": 1.0, "bidirectional": true}
+  ]
+}

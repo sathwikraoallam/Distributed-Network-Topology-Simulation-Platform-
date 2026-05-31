@@ -1,0 +1,118 @@
+syntax = "proto3";
+
+package sim.v1;
+
+option cc_enable_arenas = true;
+
+// ── Common types ────────────────────────────────────────────────────────────
+
+message NodeState {
+  uint64 id = 1;
+  string name = 2;
+  bool active = 3;
+  double cpu_capacity = 4;
+}
+
+message LinkState {
+  uint64 src = 1;
+  uint64 dst = 2;
+  double bandwidth_mbps = 3;
+  double latency_ms = 4;
+  double packet_loss = 5;
+  double capacity = 6;
+  double queue_depth = 7;
+  bool active = 8;
+}
+
+message Route {
+  uint64 source = 1;
+  uint64 destination = 2;
+  repeated uint64 path = 3;
+  double cost = 4;
+  string algorithm = 5;
+}
+
+// ── Simulation control ──────────────────────────────────────────────────────
+
+enum SimMode {
+  SIM_MODE_DETERMINISTIC = 0;
+  SIM_MODE_REALTIME = 1;
+}
+
+message SimConfig {
+  SimMode mode = 1;
+  uint64 seed = 2;
+  uint32 worker_threads = 3;
+  double tick_rate_hz = 4;
+  uint32 max_queue_size = 5;
+  string routing_algorithm = 6;
+}
+
+message StartSimRequest {
+  SimConfig config = 1;
+  string topology_path = 2;
+  string scenario_path = 3;
+}
+
+message StartSimResponse {
+  string simulation_id = 1;
+  bool success = 2;
+  string error = 3;
+}
+
+message StopSimRequest {
+  string simulation_id = 1;
+}
+
+message StopSimResponse {
+  bool success = 1;
+}
+
+message InjectEventRequest {
+  string simulation_id = 1;
+  string event_type = 2;
+  string payload_json = 3;
+}
+
+message InjectEventResponse {
+  bool accepted = 1;
+  string event_id = 2;
+}
+
+message GetTopologyRequest {
+  string simulation_id = 1;
+}
+
+message GetTopologyResponse {
+  repeated NodeState nodes = 1;
+  repeated LinkState links = 2;
+}
+
+message GetMetricsRequest {
+  string simulation_id = 1;
+}
+
+message GetMetricsResponse {
+  string prometheus_text = 1;
+}
+
+message GetRoutesRequest {
+  string simulation_id = 1;
+  uint64 source = 2;
+  uint64 destination = 3;
+}
+
+message GetRoutesResponse {
+  repeated Route routes = 1;
+}
+
+// ── Service ─────────────────────────────────────────────────────────────────
+
+service SimulationService {
+  rpc StartSimulation(StartSimRequest) returns (StartSimResponse);
+  rpc StopSimulation(StopSimRequest) returns (StopSimResponse);
+  rpc InjectEvent(InjectEventRequest) returns (InjectEventResponse);
+  rpc GetTopology(GetTopologyRequest) returns (GetTopologyResponse);
+  rpc GetMetrics(GetMetricsRequest) returns (GetMetricsResponse);
+  rpc GetRoutes(GetRoutesRequest) returns (GetRoutesResponse);
+}

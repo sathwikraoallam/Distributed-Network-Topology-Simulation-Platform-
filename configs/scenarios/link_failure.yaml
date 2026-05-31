@@ -1,0 +1,45 @@
+name: link_failure_scenario
+duration_ms: 30000
+
+chaos:
+  enabled: false
+  node_failure_rate: 0.005
+  link_failure_rate: 0.01
+  traffic_spike_rate: 0.02
+
+events:
+  - time_ms: 1000
+    type: packet_flow
+    priority: 1
+    payload:
+      source: 0
+      destination: 5
+      packet_count: 100
+      priority: 0
+
+  - time_ms: 5000
+    type: node_failure
+    priority: 2
+    payload:
+      node_id: 3
+
+  - time_ms: 10000
+    type: traffic_spike
+    priority: 1
+    payload:
+      source: 0
+      destination: 7
+      bandwidth_mbps: 500.0
+      duration_ns: 2000000000
+
+  - time_ms: 15000
+    type: node_recovery
+    priority: 2
+    payload:
+      node_id: 3
+
+  - time_ms: 20000
+    type: routing_update
+    priority: 1
+    payload:
+      algorithm: congestion_aware

@@ -1,0 +1,26 @@
+name: chaos_mode_scenario
+duration_ms: 60000
+
+chaos:
+  enabled: true
+  node_failure_rate: 0.02
+  link_failure_rate: 0.03
+  traffic_spike_rate: 0.05
+
+events:
+  - time_ms: 0
+    type: packet_flow
+    payload:
+      source: 0
+      destination: 10
+      packet_count: 50
+
+  - time_ms: 10000
+    type: routing_update
+    payload:
+      algorithm: ecmp
+
+  - time_ms: 30000
+    type: routing_update
+    payload:
+      algorithm: latency_aware

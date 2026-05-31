@@ -1,0 +1,50 @@
+# Build
+build/
+cmake-build-*/
+out/
+.vcpkg/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Compiled
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Generated
+cpp/generated/
+python/bindings/_sim*.so
+python/bindings/_sim*.pyd
+
+# Node
+web/dashboard/node_modules/
+web/dashboard/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Test artifacts
+Testing/
+*.gcov
+*.profraw
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Telemetry output
+*.parquet
+telemetry_export/

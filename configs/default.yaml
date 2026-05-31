@@ -1,0 +1,17 @@
+simulation:
+  mode: deterministic
+  seed: 42
+  worker_threads: 4
+  tick_rate_hz: 100.0
+  max_queue_size: 10000
+  routing_algorithm: dijkstra
+  log_level: info
+  enable_chaos: false
+  chaos_failure_rate: 0.01
+  enable_replay_recording: false
+  routing_timeout_ms: 5000
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  metrics_port: 9090

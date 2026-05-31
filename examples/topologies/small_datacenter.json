@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {"id": 0, "name": "core-router-0", "cpu_capacity": 4.0},
+    {"id": 1, "name": "core-router-1", "cpu_capacity": 4.0},
+    {"id": 2, "name": "edge-switch-0", "cpu_capacity": 2.0},
+    {"id": 3, "name": "edge-switch-1", "cpu_capacity": 2.0},
+    {"id": 4, "name": "host-0", "cpu_capacity": 1.0},
+    {"id": 5, "name": "host-1", "cpu_capacity": 1.0},
+    {"id": 6, "name": "host-2", "cpu_capacity": 1.0},
+    {"id": 7, "name": "host-3", "cpu_capacity": 1.0}
+  ],
+  "edges": [
+    {"id": 1, "src": 0, "dst": 1, "bandwidth_mbps": 10000, "latency_ms": 0.5, "packet_loss": 0.0},
+    {"id": 2, "src": 0, "dst": 2, "bandwidth_mbps": 1000, "latency_ms": 1.0, "packet_loss": 0.001},
+    {"id": 3, "src": 1, "dst": 3, "bandwidth_mbps": 1000, "latency_ms": 1.0, "packet_loss": 0.001},
+    {"id": 4, "src": 2, "dst": 4, "bandwidth_mbps": 100, "latency_ms": 2.0, "packet_loss": 0.01},
+    {"id": 5, "src": 2, "dst": 5, "bandwidth_mbps": 100, "latency_ms": 2.0, "packet_loss": 0.01},
+    {"id": 6, "src": 3, "dst": 6, "bandwidth_mbps": 100, "latency_ms": 2.0, "packet_loss": 0.01},
+    {"id": 7, "src": 3, "dst": 7, "bandwidth_mbps": 100, "latency_ms": 2.0, "packet_loss": 0.01},
+    {"id": 8, "src": 0, "dst": 3, "bandwidth_mbps": 5000, "latency_ms": 0.8, "bidirectional": true}
+  ]
+}
